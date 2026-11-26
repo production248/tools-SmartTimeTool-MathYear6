@@ -3,16 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffca4f">
+  <meta name="theme-color" content="#ffc129">
   <meta name="description" content="An interactive, textbook-aligned time learning tool for Malaysian Math Year 6 pupils.">
   <title>Smart Time Tool - Math Year 6</title>
+  <link rel="icon" type="image/png" href="edcloud-app-icon.png">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="money-theme.css">
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
       <div class="brand">
-        <span class="brand-icon" aria-hidden="true">🕰️</span>
+        <img class="brand-icon" src="edcloud-app-icon.png" alt="" aria-hidden="true" draggable="false">
         <div>
           <h1 data-i18n="appTitle">Jom Teroka Masa!</h1>
           <p data-i18n="appSubtitle">Lihat jam, bina garis masa dan fahami tempoh.</p>
@@ -20,6 +22,9 @@
       </div>
 
       <div class="header-actions">
+        <button class="fullscreen-toggle" id="fullscreenToggle" type="button" aria-pressed="false">
+          <span aria-hidden="true">⛶</span><span>Skrin penuh</span>
+        </button>
         <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">
           <span aria-hidden="true">🔊</span>
           <span data-i18n="soundOn">Bunyi: Buka</span>
@@ -151,6 +156,7 @@
   </div>
 
   <script src="grade-config.js"></script>
+  <script src="classroom-view.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -1,0 +1,315 @@
+/* Classroom theme: a clear clock stage with the established SmartMoney palette. */
+:root {
+  --page-yellow: #ffe094;
+  --sunny-yellow: #ffc129;
+  --ink: #3b210f;
+  --muted: #79502a;
+  --cream: #fffaf0;
+  --line: #e3c38f;
+  --orange: #f5851f;
+  --brown: #5a2c0c;
+}
+
+html { min-width: 320px; background: var(--page-yellow); }
+body {
+  overflow-x: hidden;
+  font-family: "Arial Rounded MT Bold", "Trebuchet MS", "Microsoft YaHei", "Noto Sans SC", Arial, sans-serif;
+  background:
+    radial-gradient(ellipse 92px 36px at 8% 13%, rgba(255,255,255,.78) 0 42%, transparent 45%),
+    radial-gradient(ellipse 130px 44px at 83% 9%, rgba(255,255,255,.68) 0 43%, transparent 46%),
+    radial-gradient(circle at 93% 6%, rgba(255,193,41,.92) 0 42px, transparent 43px),
+    linear-gradient(180deg, #fffaf0 0%, #fff4d8 50%, var(--page-yellow) 100%);
+}
+body::before {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255,255,255,.53) 0 4px, transparent 5px);
+  background-size: 180px 160px;
+}
+
+.app-shell { width: min(1680px, calc(100% - 28px)); padding-top: 15px; }
+.topbar { min-height: 66px; margin-bottom: 16px; }
+.brand-icon {
+  display: block;
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  box-shadow: 0 5px 0 rgba(90,44,12,.2);
+}
+.brand h1 { color: var(--ink); font-size: clamp(26px,3vw,39px); }
+.brand p { color: var(--muted); font-weight: 700; }
+.language-switch, .sound-toggle, .fullscreen-toggle {
+  border: 3px solid var(--brown);
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 5px 0 rgba(90,44,12,.23);
+}
+.language-switch { padding: 3px; gap: 2px; }
+.language-btn.active { background: var(--sunny-yellow); box-shadow: inset 0 0 0 2px var(--brown); }
+.fullscreen-toggle {
+  display: inline-flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 13px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.fullscreen-toggle > span:first-child { font-size: 20px; line-height: 1; }
+.fullscreen-toggle[aria-pressed="true"] { background: #fff0ca; }
+
+.mode-tabs { gap: 11px; margin-bottom: 17px; }
+.mode-tab {
+  min-height: 70px;
+  border: 3px solid var(--brown);
+  border-radius: 17px;
+  background: var(--cream);
+  box-shadow: 0 5px 0 rgba(90,44,12,.24);
+  font-size: 17px;
+}
+.mode-tab.active {
+  border-color: var(--brown);
+  background: var(--sunny-yellow);
+  box-shadow: 0 5px 0 #9d672b, 0 9px 18px rgba(106,72,29,.18);
+}
+.mode-tab span:first-child { font-size: 25px; }
+@media (min-width: 721px) {
+  .mode-tabs:has(> [data-mode="calendar"][hidden]),
+  .mode-tabs:has(> [data-mode="clock"][hidden]) {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+  .mode-tabs:has(> [data-mode="world"][hidden]):has(> [data-mode="calendar"]:not([hidden])):has(> [data-mode="clock"]:not([hidden])) {
+    grid-template-columns: repeat(4,minmax(0,1fr));
+  }
+  .mode-tabs:has(> [data-mode="world"]:not([hidden])) {
+    grid-template-columns: minmax(0,360px);
+    justify-content: center;
+  }
+}
+
+.workspace { grid-template-columns: minmax(270px,300px) minmax(0,1fr); gap: 16px; }
+.control-panel {
+  border: 0;
+  border-radius: 25px;
+  background: rgba(255,250,240,.96);
+  box-shadow: 0 14px 32px rgba(122,53,14,.18);
+  backdrop-filter: none;
+}
+.control-panel .panel-heading { border-bottom-color: var(--line); }
+.control-panel .eyebrow { color: #935009; }
+.control-panel h2 { font-size: 25px; }
+.field { color: #704414; font-weight: 900; }
+select, input { border: 2px solid #d6ae72; border-radius: 12px; background: #fff; font-weight: 800; }
+select:focus, input:focus { border-color: var(--orange); box-shadow: 0 0 0 4px rgba(245,133,31,.23); }
+.curriculum-note { border-left-color: var(--sunny-yellow); background: #fff1cb; }
+.how-to-card { border-color: #e9c78b; background: #fff5db; }
+.primary-btn, .secondary-btn, .teacher-btn {
+  color: var(--ink);
+  border: 3px solid var(--brown);
+  border-radius: 14px;
+  box-shadow: 0 5px 0 rgba(90,44,12,.23);
+}
+.primary-btn { background: var(--sunny-yellow); }
+.secondary-btn { background: var(--cream); }
+.teacher-btn { color: #115c4d; border-color: #237e6d; background: #e8f7f1; }
+
+.visual-panel {
+  color: #fff;
+  border: 7px solid var(--brown);
+  border-radius: 27px;
+  background:
+    radial-gradient(circle at 92% 12%, rgba(255,255,255,.07) 0 3px, transparent 4px),
+    radial-gradient(circle at 8% 88%, rgba(255,255,255,.05) 0 2px, transparent 3px),
+    linear-gradient(145deg, #984414 0%, #7a350e 56%, #4a210b 100%);
+  background-size: 74px 74px, 57px 57px, auto;
+  box-shadow: 0 14px 32px rgba(122,53,14,.18), inset 0 0 0 3px rgba(255,255,255,.12);
+  backdrop-filter: none;
+}
+.prompt-row .eyebrow { color: #fff0ca; }
+.prompt-row h2 { color: #fff; font-size: 29px; }
+.level-badge { color: var(--ink); border: 3px solid var(--brown); background: var(--sunny-yellow); }
+.challenge-display {
+  color: var(--ink);
+  border: 4px solid var(--sunny-yellow);
+  border-radius: 20px 12px 20px 12px;
+  background: #fff4d8;
+  box-shadow: 0 5px 0 rgba(74,33,11,.38), inset 0 0 0 3px rgba(255,255,255,.72);
+}
+.challenge-main { color: #4a210b; }
+.concept-stage {
+  color: var(--ink);
+  border: 3px solid rgba(255,255,255,.8);
+  border-radius: 20px;
+  background: linear-gradient(180deg,#fffaf0,#fff0d2);
+}
+.answer-zone {
+  padding: 12px;
+  color: var(--ink);
+  border: 3px solid rgba(255,255,255,.78);
+  border-radius: 18px;
+  background: #fff8e8;
+}
+.answer-option { border-color: var(--brown); background: #fff1bf; }
+.feedback { color: #69411e; background: #fff4d8; }
+.feedback.success { color: #0d624d; background: var(--green-soft); }
+.feedback.error { color: #9c3434; background: var(--red-soft); }
+.learning-strip div {
+  color: #5d3718;
+  border: 2px solid #e8c48b;
+  background: var(--cream);
+  box-shadow: 0 4px 0 rgba(90,44,12,.12);
+}
+.learning-strip span { border: 2px solid var(--brown); background: var(--sunny-yellow); }
+.forest-footer { display: none; }
+
+.analog-clock { border-color: #72411a; box-shadow: 0 11px 0 rgba(90,44,12,.2),0 16px 28px rgba(90,44,12,.18),inset 0 0 0 4px #f4ce66; }
+.digital-time { color: #075a4b; border-color: #237e6d; background: #f1fffa; }
+.drag-hint { background: #fff1c6; }
+.time-stop, .calendar-card, .city-card, .unit-card { box-shadow: 0 5px 0 rgba(90,44,12,.16); }
+
+@media (min-width: 1100px) {
+  .fullscreen-toggle, .sound-toggle { min-height: 68px; padding: 10px 15px; font-size: clamp(22px,1.8vw,28px); }
+  .fullscreen-toggle > span:first-child { font-size: 34px; }
+  .language-btn { min-width: 68px; min-height: 56px; font-size: 29px; }
+  .mode-tab { min-height: 88px; font-size: clamp(23px,2vw,31px); }
+  .mode-tab span:first-child { font-size: clamp(26px,2.3vw,36px); }
+  .control-panel { padding: 20px; }
+  .control-panel h2 { font-size: 34px; }
+  .control-panel .eyebrow, .field { font-size: 21px; }
+  .control-panel select { min-height: 62px; font-size: 21px; }
+  .curriculum-note, .how-to-card { font-size: 17px; }
+  .side-actions button { min-height: 60px; font-size: 19px; }
+  .visual-panel { padding: 20px; }
+  .prompt-row .eyebrow { font-size: 22px; }
+  .prompt-row h2 { font-size: clamp(38px,3.2vw,52px); }
+  .level-badge { font-size: 18px; }
+  .challenge-display { min-height: 130px; }
+  .challenge-main { font-size: clamp(42px,4.1vw,65px); }
+  .challenge-sub { font-size: 19px; }
+  .concept-stage { min-height: 390px; }
+  .answer-option { min-height: 78px; font-size: 27px; }
+  .answer-actions button { min-height: 62px; font-size: 22px; }
+  .feedback { font-size: 20px; }
+}
+@media (min-width: 1200px) {
+  .analog-clock { width: 340px; }
+  .clock-number { transform: rotate(var(--a)) translateY(-132px) rotate(calc(-1 * var(--a))); font-size: 22px; }
+  .clock-tick { transform: rotate(var(--a)) translateY(-151px); }
+  .hour-hand { height: 86px; }
+  .minute-hand { height: 120px; }
+  .second-hand { height: 126px; }
+}
+@media (min-width: 901px) {
+  :root:fullscreen .app-shell { width: calc(100% - 24px); max-width: none; min-height: 100vh; }
+  :root:fullscreen .fullscreen-toggle,
+  :root:fullscreen .sound-toggle { min-height: 76px; font-size: 31px; }
+  :root:fullscreen .language-btn { min-height: 64px; font-size: 36px; }
+  :root:fullscreen .mode-tab { min-height: 104px; font-size: clamp(31px,2.3vw,42px); }
+  :root:fullscreen .mode-tab span:first-child { font-size: 40px; }
+  :root:fullscreen .workspace { grid-template-columns: clamp(320px,22vw,420px) minmax(0,1fr); }
+  :root:fullscreen .control-panel h2 { font-size: 40px; }
+  :root:fullscreen .control-panel .eyebrow,
+  :root:fullscreen .field { font-size: 24px; }
+  :root:fullscreen .control-panel select { min-height: 72px; font-size: 24px; }
+  :root:fullscreen .curriculum-note,
+  :root:fullscreen .how-to-card { font-size: 20px; }
+  :root:fullscreen .side-actions button { min-height: 70px; font-size: 23px; }
+  :root:fullscreen .prompt-row .eyebrow { font-size: 26px; }
+  :root:fullscreen .prompt-row h2 { font-size: clamp(54px,3.8vw,70px); }
+  :root:fullscreen .challenge-display { min-height: 150px; }
+  :root:fullscreen .challenge-main { font-size: clamp(64px,5vw,94px); }
+  :root:fullscreen .challenge-sub { font-size: 24px; }
+  :root:fullscreen .visual-panel:has(.analog-clock):not(:has(.clock-controls)) .challenge-display { display: none; }
+  :root:fullscreen .concept-stage { min-height: clamp(470px,53vh,650px); }
+  :root:fullscreen .answer-option { min-height: 88px; font-size: 31px; }
+  :root:fullscreen .feedback { font-size: 24px; }
+  :root:fullscreen .digital-time { font-size: clamp(60px,4vw,82px); }
+  :root:fullscreen .clock-display-label,
+  :root:fullscreen .period-label,
+  :root:fullscreen .hand-legend,
+  :root:fullscreen .drag-hint { font-size: 20px; }
+  :root:fullscreen .clock-controls button { min-height: 62px; font-size: 22px; }
+  :root:fullscreen .timeline-card,
+  :root:fullscreen .world-board { width: min(1200px,100%); }
+  :root:fullscreen .calendar-card { width: min(900px,100%); }
+  :root:fullscreen .calendar-day,
+  :root:fullscreen .weekday { min-height: 60px; font-size: 20px; }
+  :root:fullscreen .conversion-bridge { width: min(1050px,100%); }
+  :root:fullscreen .unit-card { padding-block: 36px; }
+  :root:fullscreen .unit-value { font-size: 60px; }
+  :root:fullscreen .city-card { min-height: 155px; font-size: 19px; }
+  :root:fullscreen .city-time { font-size: 27px; }
+}
+@media (min-width: 1200px) {
+  :root:fullscreen .analog-clock { width: min(420px,30vw); }
+  :root:fullscreen .clock-number { transform: rotate(var(--a)) translateY(-161px) rotate(calc(-1 * var(--a))); font-size: 26px; }
+  :root:fullscreen .clock-tick { transform: rotate(var(--a)) translateY(-185px); }
+  :root:fullscreen .hour-hand { height: 106px; }
+  :root:fullscreen .minute-hand { height: 148px; }
+  :root:fullscreen .second-hand { height: 156px; }
+}
+@media (min-width: 1700px) {
+  :root:fullscreen .analog-clock { width: 470px; }
+  :root:fullscreen .clock-number { transform: rotate(var(--a)) translateY(-181px) rotate(calc(-1 * var(--a))); font-size: 29px; }
+  :root:fullscreen .clock-tick { transform: rotate(var(--a)) translateY(-208px); }
+  :root:fullscreen .hour-hand { height: 119px; }
+  :root:fullscreen .minute-hand { height: 166px; }
+  :root:fullscreen .second-hand { height: 175px; }
+}
+@media (max-width: 1100px) {
+  .topbar { flex-wrap: wrap; }
+  .header-actions { margin-left: auto; }
+}
+@media (max-width: 980px) {
+  .workspace { grid-template-columns: minmax(230px,260px) minmax(0,1fr); }
+  .mode-tab { min-height: 64px; }
+}
+@media (max-width: 720px) {
+  .app-shell { width: min(100% - 20px,720px); }
+  .topbar { flex-direction: column; align-items: stretch; }
+  .header-actions { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: flex-end; width: 100%; }
+  .workspace { grid-template-columns: minmax(0,1fr); }
+  .control-panel { padding: 17px; }
+  .visual-panel { padding: 14px; border-width: 5px; }
+  .concept-stage { min-height: 280px; }
+  .learning-strip { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .learning-strip div { flex-direction: column; gap: 5px; padding: 8px 4px; text-align: center; font-size: 11px; }
+  .mode-tabs:has(> [data-mode="world"]:not([hidden])) { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .brand-icon { width: 48px; height: 48px; }
+  .header-actions { display: flex; flex-direction: row; flex-wrap: nowrap; gap: 7px; }
+  .fullscreen-toggle, .sound-toggle { width: 50px; min-width: 50px; padding-inline: 5px; }
+  .fullscreen-toggle > span:last-child, .sound-toggle > span:last-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .language-switch { flex: 1; align-self: stretch; }
+  .language-btn { min-width: 0; flex: 1; padding-inline: 4px; }
+  .mode-tabs { gap: 8px; }
+  .mode-tab { min-height: 53px; padding-inline: 6px; font-size: 13px; }
+  .mode-tab span:first-child { font-size: 18px; }
+  .prompt-row { flex-direction: column; align-items: stretch; gap: 2px; }
+  .level-badge { order: -1; align-self: flex-end; }
+  .challenge-display { padding: 10px; }
+  .concept-stage { padding: 10px 6px; }
+  .answer-zone { padding: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mode-tab { transition: none; }
+  .confetti { animation: none; display: none; }
+}
